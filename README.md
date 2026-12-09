@@ -182,7 +182,7 @@ output/Mote_Repotting_Data_master_ids.csv
 ```
 
 <details>
-<summary>Script flowchart</summary>
+<summary>repotting_masterid.sh flowchart</summary>
 
 ```mermaid
 flowchart TD
@@ -258,7 +258,7 @@ output/Post_Treatment_Data_master_ids.csv
 ```
 
 <details>
-<summary>Script flowchart</summary>
+<summary>posttreatment_masterid.sh flowchart</summary>
 
 ```mermaid
 flowchart TD
@@ -348,7 +348,7 @@ output/Mote_Mortality_Data_master_ids.csv
 ```
 
 <details>
-<summary>Script flowchart</summary>
+<summary>mortality_masterid.sh flowchart</summary>
 
 ```mermaid
 flowchart TD
@@ -413,7 +413,7 @@ data/tidy/repotting_data.csv
 ```
 
 <details>
-<summary>Script flowchart</summary>
+<summary>repotting_tidy.sh flowchart</summary>
 
 ```mermaid
 flowchart TD
@@ -505,7 +505,7 @@ data/tidy/post_treatment_omics_samples.csv
 ```
 
 <details>
-<summary>Script flowchart</summary>
+<summary>posttreatment_tidy.sh flowchart</summary>
 
 ```mermaid
 flowchart TD
@@ -582,7 +582,7 @@ output/shoot_difference_plots/
 ```
 
 <details>
-<summary>Script flowchart</summary>
+<summary>shoot_comparison_plots.R flowchart</summary>
 
 ```mermaid
 flowchart TD
@@ -644,20 +644,20 @@ Run scripts from the main repository folder.
 
 1. Create Master IDs
 ```bash
-1. ./scripts/repotting_masterid.sh
-2. ./scripts/posttreatment_masterid.sh
-3. ./scripts/mortality_masterid.sh
+1 ./scripts/repotting_masterid.sh
+2 ./scripts/posttreatment_masterid.sh
+3 ./scripts/mortality_masterid.sh
 ```
 
 2. Create tidy datasets
 ```bash
-1. ./scripts/repotting_tidy.sh
-2. ./scripts/posttreatment_tidy.sh
+1 ./scripts/repotting_tidy.sh
+2 ./scripts/posttreatment_tidy.sh
 ```
 
 3. Run the R analysis script
 ```bash
-1. Rscript R/shoot_comparison_plots.R
+1 Rscript R/shoot_comparison_plots.R
 ```
 
 ## Outputs
