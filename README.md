@@ -160,6 +160,7 @@ The workflow follows these steps:
 ## Scripts
 
 `repotting_masterid.sh`
+
 Creates a `Master_ID` column for:
 ```text
 data/raw/Mote_Repotting_Data.csv
@@ -180,7 +181,9 @@ data/backup/Mote_Repotting_Data_backup.csv
 output/Mote_Repotting_Data_master_ids.csv
 ```
 
-Script flowchart:
+<details>
+<summary>Script flowchart</summary>
+
 ```mermaid
 flowchart TD
 
@@ -224,7 +227,10 @@ flowchart TD
     S --> T[End]
 ```
 
+</details>
+
 `posttreatment_masterid.sh`
+
 Creates a `Master_ID` column for:
 ```text
 data/raw/Post_Treatment_Data.csv
@@ -251,7 +257,9 @@ data/backup/Post_Treatment_Data_backup.csv
 output/Post_Treatment_Data_master_ids.csv
 ```
 
-Script flowchart:
+<details>
+<summary>Script flowchart</summary>
+
 ```mermaid
 flowchart TD
 
@@ -308,14 +316,21 @@ flowchart TD
     Z --> AA[End]
 ```
 
+</details>
+
 `mortality_masterid.sh`
+
 Creates a `Master_ID` column for:
 ```text
 data/raw/Mote_Mortality_Data.csv
 ```
 The script uses:
 ```text
-
+Row_#
+Raceway
+Collection_Site
+Pot ID
+Tag #
 ```
 
 Because this file does not contain a treatment group column, treatment group is inferred from raceway:
@@ -331,7 +346,10 @@ Outputs:
 data/backup/Mote_Mortality_Data_backup.csv
 output/Mote_Mortality_Data_master_ids.csv
 ```
-Script flowchart:
+
+<details>
+<summary>Script flowchart</summary>
+
 ```mermaid
 flowchart TD
 
@@ -375,7 +393,10 @@ flowchart TD
     S --> T[End]
 ```
 
+</details>
+
 `repotting_tidy.sh`
+
 Splits the repotting data into tidy datasets.
 
 Input:
@@ -391,7 +412,9 @@ data/tidy/repotting_below_ground_biomass.csv
 data/tidy/repotting_data.csv
 ```
 
-Script flowchart:
+<details>
+<summary>Script flowchart</summary>
+
 ```mermaid
 flowchart TD
 
@@ -461,7 +484,10 @@ flowchart TD
     AD --> AE[End]
 ```
 
+</details>
+
 `posttreatment_tidy.sh`
+
 Splits the post-treatment data into tidy datasets.
 
 Input:
@@ -478,7 +504,9 @@ data/tidy/post_treatment_pam_measurements.csv
 data/tidy/post_treatment_omics_samples.csv
 ```
 
-Script flowchart:
+<details>
+<summary>Script flowchart</summary>
+
 ```mermaid
 flowchart TD
 
@@ -531,7 +559,10 @@ flowchart TD
     X --> Y[End]
 ```
 
+</details>
+
 `shoot_comparison_plots.R`
+
 Uses the tidy repotting and post-treatment seedling mortality data to calculate shoot difference for each seedling.
 
 Input files:
@@ -549,7 +580,10 @@ Outputs are saved in:
 ```text
 output/shoot_difference_plots/
 ```
-Script flowchart:
+
+<details>
+<summary>Script flowchart</summary>
+
 ```mermaid
 flowchart TD
 
@@ -601,6 +635,8 @@ flowchart TD
 
     Y --> Z[End]
 ```
+
+</details>
 
 ## How to Run the Workflow
 
@@ -683,6 +719,8 @@ Positive values indicate seedlings that gained shoots, while negative values ind
 ### VM Shade & Heat
 <img src="output/shoot_difference_plots/VM_ShadeandHeat_shoot_difference.png" width="600">
 
+Based on these plots, all seedlings from the Veteran's Memorial site lost shoots during the stressor pulse regardless of their treatment group.
+
 ## Documentation
 
 Additional documentation is stored in:
@@ -716,5 +754,7 @@ This project uses:
 
 ## Author / Contact
 Project created by: Courtney Bass
+
 Affiliation: Moore Lab | Texas A&M University - Corpus Christi
+
 Contact: cbass3@islander.tamucc.edu
