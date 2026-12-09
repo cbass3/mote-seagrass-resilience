@@ -4,9 +4,9 @@ This repository was created as the final project for MARB 6360 (Fall 2026).
 
 ## Project Overview
 
-This respositiory contains data cleaning, tidying, documentation, and analysis scripts for a seagrass resilience experiment conducted at the Mote Aquaculture Research Park in Sarasota, Florida using _Thalassia testudinum_ seedlings.
+This repositiory contains data cleaning, tidying, documentation, and analysis scripts for a seagrass resilience experiment conducted at the Mote Aquaculture Research Park in Sarasota, Florida using _Thalassia testudinum_ seedlings.
 
-The project uses seeds collected from 8 sites along Florida's Gulf Coast by Florida Fish and Wildlife. The seeds were gorwn at Mote Aquaculture Research Park, then split into four treatment groups and exposed to a stressor pulse. The seedlings were sampled across multiple timepoints.
+The project uses seeds collected by Florida Fish and Wildlife from eight sites along Florida's Gulf Coast. The seeds were grown at Mote Aquaculture Research Park, then split into four treatment groups and exposed to a stressor pulse. The seedlings were sampled across multiple timepoints.
 
 The main goals of this project are to:
 
@@ -62,8 +62,8 @@ mote-seagrass-resilience/
 |data/metadata/|Text files containing metadata related to CSV files|
 |data/raw/|Original raw CSV files|
 |data/tidy/|Cleaned and tidied CSV files created by scripts|
-|docs/R/|R script explanations, development notes, and flow charts|
-|docs/bash/|Bash script explanations, development notes, and flow charts|
+|docs/R/|R script explanations and development notes|
+|docs/bash/|Bash script explanations and development notes|
 |output/|Master ID lists, plots, and other script outputs|
 |output/shoot\_difference\_plots/|Plots generated from the `shoot_comparison_plots.R` script|
 |scripts/|Bash scripts used for cleaning and tidying| 
@@ -744,6 +744,8 @@ docs/bash/repotting_tidy_doc.txt
 The Bash scripts assume that the input CSV files do not contain extra commas inside quoted text.
 
 The scripts also assume that the expected columns are in the same order as the original raw files.
+
+All scripts should be run from the main repository folder.
 
 ## Software Requirements
 

@@ -1,10 +1,4 @@
-﻿Row_#,Raceway,Collection_Site,Pot #,Pot ID,Tag # Prefix,Tag # Suffix,Tag #,"Seedling Status ,Master_ID
-(6/15/26 - 6/17/26)",Seedling_Status_Binary_1,"Seedling Status ,SeedlingStatus_Unknown_Seedling_Status_Binary_1__
-(6/22/26 - 6/25/26)",Seedling_Status_Binary_2,"Seedling Status ,SeedlingStatus_Unknown_Seedling_Status_Binary_2__
-(7/3/26 )",Seedling_Status_Binary_3,"Seedling Status ,SeedlingStatus_Unknown_Seedling_Status_Binary_3__
-(7/10/26)",Seedling_Status_Binary_4,"Seedling Status ,SeedlingStatus_Unknown_Seedling_Status_Binary_4__
-(7/18/26 )",Seedling_Status_Binary_5,"Seedling Status ,SeedlingStatus_Unknown_Seedling_Status_Binary_5__
-(7/24/26 )",Seedling_Status_Binary_6,Seedling Status (7/27/26 - 7/29/26),Seedling_Status_Binary_7,Notes,SeedlingStatus(7/27/26-7/29/26)_Unknown_Seedling_Status_Binary_6_Seedling_Status_Binary_7_
+﻿Row_#,Raceway,Collection_Site,Pot #,Pot ID,Tag # Prefix,Tag # Suffix,Tag #,"Seedling Status (6/15/26 - 6/17/26)",Seedling_Status_Binary_1,"Seedling Status (6/22/26 - 6/25/26)",Seedling_Status_Binary_2,"Seedling Status (7/3/26 )",Seedling_Status_Binary_3,"Seedling Status (7/10/26)",Seedling_Status_Binary_4,"Seedling Status (7/18/26 )",Seedling_Status_Binary_5,"Seedling Status (7/24/26 )",Seedling_Status_Binary_6,Seedling Status (7/27/26 - 7/29/26),Seedling_Status_Binary_7,Notes,Master_ID
 2,4,CISD,4,CISD 4,317,807,317807,A,1,A,1,A,1,A,1,A,1,A,1,A,1,,CISD_Control_4_4_317807
 2,4,CISD,4,CISD 4,317,839,317839,A,1,A,1,A,1,A,1,A,1,A,1,A,1,,CISD_Control_4_4_317839
 2,4,CISD,4,CISD 4,317,798,317798,A,1,A,1,A,1,A,1,A,1,A,1,A,1,,CISD_Control_4_4_317798
