@@ -18,7 +18,7 @@ The main goals of this project are to:
 
 --- 
 
-## Respository Structure
+## Repository Structure
 
 ```text
 mote-seagrass-resilience/
