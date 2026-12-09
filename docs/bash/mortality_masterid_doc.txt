@@ -1,0 +1,90 @@
+Script: scripts/mortality_masterid.sh
+
+Purpose:
+This script was developed to create a Master_ID column for the file:
+
+data/raw/Mote_Mortality_Data.csv
+
+The Master_ID is designed to use the same format as the other data files.
+
+Master_ID format:
+CollectionSite_TreatmentGroup_Raceway#_Pot#_Seedling#
+
+For the mortality data, the Master_ID is created from these columns:
+
+Collection_Site
+Raceway
+Pot #
+Tag #
+
+The mortality data file does not contain a Treatment Group column.
+Because of this, Treatment Group is assigned based on the Raceway number.
+
+Treatment Group rules:
+Raceway 4, 5, or 6 = Control
+Raceway 7, 8, or 9 = Shade
+Raceway 10, 11, or 12 = Heat
+Raceway 13, 14, or 15 = Shade&Heat
+
+Example:
+If a row contains:
+
+Collection_Site = CISD
+Raceway = 4
+Pot # = CISD 4
+Tag # = 317807
+
+Then:
+
+Treatment Group = Control
+Pot# = CISD4
+
+The Master_ID becomes:
+
+CISD_Control_4_CISD4_317807
+
+Another example:
+If a row contains:
+
+Collection_Site = CISD
+Raceway = 13
+Pot # = CISD 4
+Tag # = 317807
+
+Then:
+
+Treatment Group = Shade&Heat
+
+The Master_ID becomes:
+
+CISD_Shade&Heat_13_CISD4_317807
+
+Development notes:
+The first version of this script used NA as a placeholder for Treatment Group because the mortality data did not include a Treatment Group column.
+The script was then updated to infer Treatment Group from Raceway.
+
+The Treatment Group assignment was developed in steps:
+First, raceways 4, 5, and 6 were assigned to Control.
+Then, raceways 7, 8, and 9 were assigned to Shade.
+Later, raceways 10, 11, and 12 were assigned to Heat.
+Finally, raceways 13, 14, and 15 were assigned to Shade&Heat.
+
+The script reads the CSV file line by line.
+It adds Master_ID to the header row.
+For each data row, it extracts Collection_Site, Raceway, Pot #, and Tag #.
+It uses the Raceway value to assign Treatment Group.
+It removes spaces from Pot # so that CISD 4 becomes CISD4.
+Then it creates and appends the Master_ID.
+
+The script also creates:
+1. A backup file in data/backup/
+2. A separate Master_ID list in output/
+
+Important note:
+Some headers in the mortality data contain line breaks.
+This can make CSV processing more fragile.
+The Master_ID columns occur before those complex status columns, so the script should work best if each data record is still stored on one line.
+
+Assumptions:
+This script assumes that important CSV fields do not contain extra commas.
+This script must be run from the main repository folder.

@@ -1,0 +1,163 @@
+Script: scripts/tidy_repotting.sh
+
+Purpose:
+This script was developed to split the raw repotting dataset into smaller tidy data files.
+
+Input file:
+data/raw/Mote_Repotting_Data.csv
+
+Output folder:
+data/tidy/
+
+The first column in each output file is Master_ID.
+
+The original Mote_Repotting_Data.csv file contains several different types of information in one wide spreadsheet.
+To better follow tidy data principles, these different measurement types were separated into smaller CSV files.
+
+Master_ID:
+Each output file begins with the Master_ID column.
+
+The Master_ID comes from the final column of the input file.
+
+The Master_ID uniquely identifies each seedling and uses the format:
+
+CollectionSite_TreatmentGroup_Raceway#_Pot#_Seedling#
+
+Example:
+CISD_Control_4_CISD4_317807
+
+The script assumes that the Master_ID column already exists at the end of Mote_Repotting_Data.csv before the tidy script is run.
+
+
+Output Files:
+The script creates four tidy output files in data/tidy/.
+
+
+1. repotting_seedling_mortality.csv
+
+This file contains seedling-level shoot and leaf count information.
+
+Columns:
+
+Master_ID
+Num_of_Shoots
+Num_of_Leaves
+
+These values come from the following columns in the raw dataset:
+
+Num_of_Shoots
+Num_of_Leaves
+
+Each row represents one seedling.
+
+
+2. repotting_leaf_measurements.csv
+
+This file contains individual leaf measurement data.
+
+Columns:
+
+Master_ID
+Leaf_Number
+Leaf_Length
+Leaf_Width
+Leaf_Length_1
+Leaf_Width_1
+Leaf_Length_2
+Leaf_Width_2
+
+and so on through:
+
+Leaf_Length_12
+Leaf_Width_12
+
+The tidy script converts these repeated columns into long format.
+
+Instead of one row containing up to 12 different leaf length and width pairs, the tidy output has one row per seedling per leaf.
+
+Example:
+
+Master_ID,Leaf_Number,Leaf_Length,Leaf_Width
+CISD_Control_4_CISD4_317807,1,12.4,0.8
+CISD_Control_4_CISD4_317807,2,10.1,0.7
+
+This structure is more consistent with tidy data principles because each row represents one leaf measurement observation.
+
+
+3. repotting_below_ground_biomass.csv
+
+This file contains below ground biomass-related measurements.
+
+Columns:
+
+Master_ID
+Num_of_Apice
+Rhizome_Length_cm
+
+These values come from the following raw columns:
+
+Num_of_Apice
+Rhizome_Length_cm
+
+Each row represents one seedling.
+
+
+4. repotting_data.csv
+
+This file contains repotting information.
+
+Columns:
+
+Master_ID
+Old_Pot_ID
+
+This value comes from the raw column:
+
+Old_Pot_ID
+
+Each row links a seedling to its previous pot ID.
+
+
+Script Workflow:
+It first defines the input file:
+data/raw/Mote_Repotting_Data.csv
+
+It then defines the output directory:
+data/tidy/
+
+Next, it creates the four output CSV files and writes a header row to each one.
+
+The script then reads the input CSV file line by line.
+
+The first line is treated as the header row and skipped.
+
+For each remaining data row, the script:
+
+1. Removes Windows carriage return characters if present.
+2. Splits the line into columns using commas.
+3. Finds the Master_ID from the final column.
+4. Extracts the columns needed for each tidy output file.
+5. Writes the extracted values to the appropriate output CSV file.
+
+For the leaf measurement file, the script uses a loop from leaf 1 through leaf 12.
+
+For each leaf number, it calculates which columns contain that leaf's length and width.
+If at least one of those values exists, it writes one row to the leaf measurement output file.
+
+Assumptions:
+
+This script assumes that the important CSV fields do not contain extra commas.
+
+The script also assumes that Master_ID is already present as the final column of the input file.
+
+The script must be run from the main repository folder.
+
+Development Notes:
+The tidy_repotting.sh script was created after the Master_ID script for the repotting data.
+
+The Master_ID script first added a unique seedling identifier to Mote_Repotting_Data.csv.
+
+Once that Master_ID existed, tidy_repotting.sh was developed to divide the wide raw spreadsheet into smaller, analysis-ready files.
+
+The leaf measurement file was designed in long format because there are repeated leaf length and width columns for leaves 1 through 12.
+This avoids having many repeated measurement columns and makes the output easier to summarize, plot, and analyze.

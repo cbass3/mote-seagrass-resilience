@@ -1,0 +1,191 @@
+Script: R/shoot_comparison_plots.R
+
+Purpose:
+This R script was developed to compare the number of shoots per seedling at two timepoints:
+
+1. Repotting
+2. Post-treatment
+
+The goal is to calculate and graph the difference in shoot number for each seedling.
+
+The difference is calculated as:
+
+Shoot_Difference = Shoots_Post_Treatment - Shoots_Repotting
+
+A positive value means the seedling had more shoots at post-treatment than at repotting.
+A value of zero means the seedling had the same number of shoots at both timepoints.
+A negative value means the seedling had fewer shoots at post-treatment than at repotting.
+
+
+Input Files:
+The script uses two tidy CSV files:
+
+1. data/tidy/repotting_seedling_mortality.csv
+
+Headers:
+
+Master_ID
+Num_of_Shoots
+Num_of_Leaves
+
+2. data/tidy/post_treatment_seedling_mortality.csv
+
+Headers:
+
+Master_ID
+Shoots_Total
+Shoots_Dead
+Leaves_Total
+Leaves_Shoot_A
+Leaves_Shoot_B
+Leaves_Shoot_C
+Leaves_Shoot_D
+Leaves_Shoot_E
+
+
+Master_ID
+The two datasets are joined using the Master_ID column.
+
+Master_ID uniquely identifies each seedling and uses the format:
+
+CollectionSite_TreatmentGroup_Raceway#_Pot#_Seedling#
+
+Example:
+
+CISD_Control_4_CISD4_317807
+
+The script separates the Master_ID into these components:
+
+Collection_Site
+Treatment_Group
+Raceway
+Pot
+Seedling
+
+This allows the data to be grouped and plotted by collection site and treatment group.
+
+
+Development Notes:
+The first version of the R plotting script compared shoot number at repotting and post-treatment by plotting both timepoints on the same graph.
+
+In that first version, each seedling had a line connecting the two timepoints:
+
+Repotting -> Post-treatment
+
+This made it possible to see whether individual seedlings increased or decreased in shoot number.
+
+The script was then revised because the desired graph was not the raw shoot counts at both timepoints, but the difference between them.
+
+The updated script calculates:
+
+Shoot_Difference = Shoots_Post_Treatment - Shoots_Repotting
+
+The graph now shows one bar per seedling.
+
+Bars above zero indicate seedlings that gained shoots.
+Bars at zero indicate no change.
+Bars below zero indicate seedlings that lost shoots.
+
+
+Script Workflow:
+The script performs the following steps:
+
+1. Loads the tidyverse package.
+
+2. Defines the input file paths:
+
+data/tidy/repotting_seedling_mortality.csv
+
+data/tidy/post_treatment_seedling_mortality.csv
+
+3. Defines the output folder:
+
+output/shoot_difference_plots/
+
+4. Creates the output folder if it does not already exist.
+
+5. Reads the two input CSV files.
+
+6. Renames the shoot columns to make them easier to understand:
+
+Num_of_Shoots becomes Shoots_Repotting
+Shoots_Total becomes Shoots_Post_Treatment
+
+7. Joins the two datasets by Master_ID.
+
+8. Separates Master_ID into:
+
+Collection_Site
+Treatment_Group
+Raceway
+Pot
+Seedling
+
+9. Converts the shoot count columns to numeric values.
+
+10. Calculates the shoot difference for each seedling.
+
+11. Loops through each collection site and treatment group.
+
+12. Creates one graph for each collection site and treatment group combination.
+
+13. Saves each graph as a PNG file.
+
+
+Output Files:
+Graphs are saved in:
+
+output/shoot_difference_plots/
+
+Each graph file is named using the collection site and treatment group.
+
+Example output files:
+
+CISD_Control_shoot_difference.png
+CISD_Shade_shoot_difference.png
+CISD_Heat_shoot_difference.png
+CISD_ShadeandHeat_shoot_difference.png
+
+Each output graph shows the shoot difference for seedlings in one collection site and one treatment group.
+
+
+Graph Interpretation:
+Each bar represents one seedling.
+
+The y-axis shows:
+
+Post-treatment shoots minus repotting shoots
+
+If the bar is above zero, the seedling gained shoots.
+If the bar is below zero, the seedling lost shoots.
+If the bar is at zero, the seedling had no change in shoot number.
+
+The horizontal zero line marks no change.
+
+The x-axis represents individual seedlings.
+The seedling labels are hidden to keep the graph readable, especially when many seedlings are present.
+
+
+Treatment Groups:
+The script is designed to produce graphs for four treatment groups:
+
+Control
+Shade
+Heat
+Shade&Heat
+
+These treatment groups come from the Master_ID.
+
+
+Important Assumptions:
+The script assumes that both input files contain a Master_ID column.
+
+The script assumes that the Master_ID format is consistent across the two datasets.
+
+The script assumes that shoot counts are numeric or can be converted to numeric.
+
+The script uses an inner join, which means only seedlings present in both files are included in the plots.
+
+Seedlings that appear in only one of the two input files are excluded from the final graphing dataset.
+
+The script should be run from the main repository folder.

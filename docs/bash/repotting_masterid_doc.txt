@@ -1,0 +1,55 @@
+Script: scripts/repotting_masterid.sh
+
+Purpose:
+This script was developed to create a Master_ID column for the file:
+
+data/raw/Mote_Repotting_Data.csv
+
+The Master ID is meant to uniquely identify each seedling across all datasets.
+
+Master_ID format:
+CollectionSite_TreatmentGroup_Raceway#_Pot#_Seedling#
+
+For the repotting data, the Master_ID is created from these columns:
+
+Collection_Site
+New_Treatment_Group
+New_Raceway_#
+New_Pot_ID
+New_Plant_ID
+
+Example:
+If a row contains:
+
+Collection_Site = CISD
+New_Treatment_Group = Control
+New_Raceway_# = 4
+New_Pot_ID = CISD4
+New_Plant_ID = 317807
+
+Then the Master_ID becomes:
+
+CISD_Control_4_CISD4_317807
+
+Development notes:
+This is the first version of Master_ID script. Later iterations of this script are used on other datasheets.
+This script uses Bash only.
+
+The script reads the input CSV file line by line. It treats the first line as the header row.
+For the header row, it adds a new column called Master_ID.
+For each data row, it splits the line into columns based on the commas.
+It then extracts the columns needed to build the Master_ID.
+
+The script also creates a backup copy of the original data file before modifying it.
+The backup is saved in:
+data/backup/
+
+The updated CSV file replaces the original file in:
+data/raw/
+
+A separate lis of Master_ID values is saved in:
+output/
+
+Assumptions:
+This script assumes that important CSV fields do not contain extra commas.
+This script must be run from the main repository folder.

@@ -1,0 +1,59 @@
+Script: scripts/posttreatment_masterid.sh
+
+Purpose:
+This script was developed to create a Master_ID column for the file:
+
+data/raw/Post_Treatment_Data.csv
+
+The Master_ID is meant to match the format used in the repotting data.
+
+Master_ID format:
+CollectionSite_TreatmentGroup_Raceway#_Pot#_Seedling#
+
+For the post-treatment data, the Master_ID is created from these columns:
+
+Treatment Group
+Raceway
+Pot #
+Tag #
+
+The CollectionSite is extracted from the letters at the beginning of the Pot # column.
+
+Example:
+If a row contains:
+
+Treatment Group = Control
+Raceway = 4
+Pot # = CISD 4
+Tag # = 317807
+
+Then:
+
+CollectionSite = CISD
+Pot# = CISD4
+Seedling# = 317807
+
+The Master_ID becomes:
+
+CISD_Control_4_CISD4_317807
+
+The script reads the CSV file line by line.
+It treats the first row as the header row and adds a Master_ID column.
+Each data row is split into columns using commas.
+The script extracts the needed fields, cleans spaces, builds the Master_ID, and appends it to the row.
+
+The script also creates:
+1. A backup file in data/backup/
+2. A separate Master_ID list in output/
+
+Errors encountered:
+At one point, the output looked like this:
+
+CISD_Control_4__317807
+
+This showed that the Pot # portion was missing.
+The issue was fixed by making sure the POT variable was assigned from the full Pot # field before creating the Master_ID.
+
+Assumptions:
+This script assumes that important CSV fields do not contain extra commas.
+This script must be run from the main repository folder.

@@ -1,0 +1,122 @@
+Project Metadata
+
+Study Species
+-------------
+
+There were 887 Thalassia testudinum seedlings total.
+
+Seedlings were collected in 2024 and housed/grown at the Mote Aquaculture Research Park in Sarasota, Florida.
+
+
+Collection Sites
+----------------
+
+Seedlings were collected from 12 sites along the Gulf Coast of Florida.
+
+Collection site codes:
+
+BD  = Beach Drive
+CH  = Curry Hammock
+CIS = City Island Sarasota
+FH  = Fred Howard
+LK  = Long Key
+LP  = Lassing Park
+SJB = St. Joe Bay Buffer
+VM  = Veteran’s Memorial
+
+At Long Key (LK) and City Island Sarasota (CIS), seeds were collected both wet (W) and dry (D), resulting in two subpopulations at each collection site:
+
+LKD = Long Key Dry
+LKW = Long Key Wet
+CISD = City Island Sarasota Dry
+CISW = City Island Sarasota Wet
+
+All other seeds were collected wet.
+
+Seeds were kept separated by collection site except for the diversity treatment pots (DIV), which contained a mix of seeds from different collection sites.
+
+
+Treatment Groups
+----------------
+
+There are 4 treatment groups, each separated into their own row.
+
+Control group:
+Row 2
+Raceways 4, 5, and 6
+
+Shade group:
+Row 3
+Raceways 7, 8, and 9
+
+Heat group:
+Row 4
+Raceways 10, 11, and 12
+
+Shade & Heat group:
+Row 5
+Raceways 13, 14, and 15
+
+
+Leaf Measurements
+-----------------
+
+During the final round of leaf measurements, 3 measurements were recorded.
+
+All leaf measurements were recorded in centimeters (cm).
+
+1. Leaf Extension, recorded as Leaf ext.
+
+Leaf extension is the distance from the bottom of the leaf to the pinhole.
+
+There are 3 unique conditions for leaf extension measurements:
+
+N/A:
+There was no pinhole on the leaf, meaning the entire leaf was new growth.
+
+0.0:
+The pinhole was at the bottom of the leaf, meaning there was no new growth since the pinhole was created.
+
+Leaf ext. = leaf length:
+The pinhole was at the top of the leaf.
+
+2. Leaf Length
+
+Leaf length is the distance from the bottom of the leaf to the top of the leaf.
+
+3. Leaf Width
+
+Leaf width is the width of the leaf at its widest point.
+
+
+Leaf Conditions
+---------------
+
+Leaf conditions were recorded as 1 of 3 possibilities:
+
+G = Green
+More than 50% of the leaf is green.
+
+Y = Yellow
+More than 50% of the leaf is yellow.
+
+B = Brown
+More than 50% of the leaf is brown.
+
+
+Omics Samples
+-------------
+
+Proteomic and metabolomic samples were collected from all seedlings that had enough biomass for a sample to be collected.
+
+Genomics samples were collected from all seedlings.
+
+
+PAM Measurements
+----------------
+
+PAM measurements were collected from one seedling per pot in the monoculture pots.
+
+PAM measurements were collected from every seedling in the diversity pots.
+
+Due to seedling death, the same seedling was not always measured in each pot throughout the experiment.

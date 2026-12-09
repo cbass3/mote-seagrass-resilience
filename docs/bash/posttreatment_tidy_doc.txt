@@ -1,0 +1,97 @@
+Script: scripts/tidy_post_treatment.sh
+
+Purpose:
+This script was developed to split Post_Treatment_Data.csv into several smaller tidy data files.
+
+Input file:
+data/raw/Post_Treatment_Data.csv
+
+Output folder:
+data/tidy/
+
+The script creates five output CSV files:
+
+1. post_treatment_seedling_mortality.csv
+2. post_treatment_leaf_measurements.csv
+3. post_treatment_pinhole_growth.csv
+4. post_treatment_pam_measurements.csv
+5. post_treatment_omics_samples.csv
+
+The first column in each output file is Master_ID.
+
+Development notes:
+The Post_Treatment_Data.csv file contains many different types of measurements in one wide spreadsheet.
+To better follow tidy data principles, the data were separated into smaller files based on measurement type.
+
+The five data sheets are:
+
+1. Seedling mortality
+This file includes:
+# of Shoots (Total)
+# of Shoots (Dead)
+# of Leaves (Total)
+# of Leaves (Shoot A)
+# of Leaves (Shoot B)
+# of Leaves (Shoot C)
+# of Leaves (Shoot D)
+# of Leaves (Shoot E)
+
+This output remains mostly wide because each row still represents one seedling.
+
+2. Leaf measurements
+This file includes:
+Leaf Length
+Leaf Width
+Leaf Condition
+
+The leaf measurement data are converted into long format.
+Instead of having separate columns for Leaf Length 1, Leaf Length 2, Leaf Length 3, etc.,
+the tidy file has a Leaf_Number column.
+
+Example output columns:
+Master_ID
+Leaf_Number
+Leaf_Length
+Leaf_Width
+Leaf_Condition
+
+This means each row represents one leaf from one seedling.
+
+3. Pinhole growth measurements
+This file includes the Leaf ext. columns.
+
+These data are also converted into long format.
+Each row contains:
+Master_ID
+Leaf_Number
+Leaf_Extension
+
+4. PAM measurements
+This file includes:
+Y(II) Light
+Time for PAM
+PAM date
+
+Each row represents one seedling's PAM measurement information.
+
+5. Omics samples
+This file includes:
+-Omics Taken (Y/N)
+-omics date
+
+Each row represents one seedling's omics sampling information.
+
+Important issue:
+The Post_Treatment_Data.csv file currently has duplicate Master_ID columns at the end:
+
+Master_ID,Master_ID
+
+The tidy script handles this by using the final column in the input row as the Master_ID.
+This was done because the final Master_ID column should contain the most recent generated ID.
+
+Recommended cleanup:
+Eventually, the raw Post_Treatment_Data.csv file should be cleaned so that it only contains one Master_ID column.
+
+Assumptions:
+This script assumes that important CSV fields do not contain extra commas.
+This script must be run from the main repository folder.
